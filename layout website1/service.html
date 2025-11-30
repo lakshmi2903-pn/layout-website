@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Layout</title>
+    <style>
+        * {
+            text-align: center;
+        }
+
+        .container-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 60px;
+            border-radius: 8px;
+            margin: 40px;
+            justify-content: center;
+        }
+
+        .card {
+            width: 300px;
+            height: 390px;
+            gap: 10px;
+            box-shadow: 4px 4px 4px black;
+
+        }
+
+        h2 p {
+            text-align: center;
+        }
+
+        img {
+            width: 300px;
+            height: 180px;
+            top: 0px;
+        }
+
+        .button {
+            background-color: purple;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        header {
+            background-color: #583150;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 20px;
+            flex-wrap: nowrap;
+        }
+
+        .logo {
+            margin-left: 20px;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            margin-top: 0;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-size: 30px;
+        }
+
+        .search {
+            margin-left: 90px;
+        }
+
+        .search input[type="search"] {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 8px;
+            width: 180px;
+            font-size: 18px;
+        }
+
+        /* Footer Section */
+        footer {
+            background-color: #4e2e4d;
+            color: white;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            padding: 30px 20px 10px 20px;
+        }
+
+        footer .column {
+            min-width: 150px;
+            line-height: 1.6em;
+        }
+
+        footer .column h4 {
+            margin-top: 0;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        footer .contact-info {
+            white-space: pre-line;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        /* Copyright text */
+        .copyright {
+            text-align: center;
+            font-size: 12px;
+            margin: 10px 0 15px 0;
+            width: 100%;
+            color: #d8cfe0;
+            font-weight: 500;
+        }
+        a{
+            text-decoration: none;
+            color:white;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="images/image/bueaty_lg2-removebg-preview.png" width="100">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="layout.html">Home</a></li>
+                <li><a href="service.html">Service</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="aboutus.html">About us</a></li>
+                <li><a href="contactus.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="search">
+            <input type="search" placeholder="Search" />
+        </div>
+    </header>
+    <div class="container-card">
+        <div class="card">
+            <img src="images/image/bride new.jpg">
+            <h3>Bridal Makeup</h3>
+            <p>An Exceptional Bridal MAkeup,hairdressing, Outfit, And Jewellery
+                Make you Look Dazzling On Life's Unforgetable Day at the Wedding.
+            </p>
+            <button class="button"><a href="button.html"> BOOK NOW</a></button>
+        </div>
+
+
+
+        <div class="card">
+            <img src="images/image/party n.jpg">
+            <h3>Party Makeup</h3>
+            <p>Parties Play A significant Role In Every Wonam Life.Females Are Over The Moon And Pen Down Palns To Get
+                Ready
+                Ideally.</p>
+            <button class="button"><a href="button.html">BOOK NOW</a></button>
+        </div>
+
+        <div class="card">
+            <img src="images/image/saree drap.jpg">
+            <h3>Saree Draping</h3>
+            <p>The Ethnic And Most Prevalent Traditional Wear For Any Indian Woman Is The Saree.Every Indian Woman Loves
+                To
+                Drape A Saree.</p>
+            <button class="button"><a href="button.html">BOOK NOW</a>/button>
+        </div>
+        <div class="card">
+            <img src="images/image/hair brid.jpg " class="image">
+            <h3>Hairstyling</h3>
+            <p>Holding HAnds With A Proffesional Hairstylist Is Esstential, Whether Is's A Wedding, Part, Or Updating
+                Looks.
+                A Hairstylist Helps You.</p>
+            <button class="button"><a href="button.html">BOOK NOW</a></button>
+        </div>
+
+        <div class="card">
+            <img src="images/image/bridel face.jpeg" class="image">
+            <h3>Bridal Makeup Family Package</h3>
+            <p>A Wedding Is An ExtraOrdinary Occasion And the Most Awaiyed Day For Any Individual In Life.Weddings
+                Indeed
+                Trigger.</p>
+            <button class="button"><a href="button.html">BOOK NOW</a></button>
+        </div>
+
+        <div class="card">
+            <img src="images/image/party n2.jpg">
+            <h3>Party Makeup Build Package</h3>
+            <p>Makeup Adds Beauty To life And Is An indispenable Part Of Women's Life.Women Have Been More Concsious
+                About.
+            </p>
+            <button class="button"><a href="button.html">BOOK NOW</a></button>
+        </div>
+    </div>
+    <footer>
+        <div class="column">
+            <h4>Quick Links</h4>
+            <div><a href="#">Home</a></div>
+            <div><a href="#">About</a></div>
+            <div><a href="#">Service</a></div>
+            <div><a href="#">Portfolio</a></div>
+            <div><a href="#">Contact</a></div>
+        </div>
+        <div class="column">
+            <h4>Services</h4>
+            <div>Mission</div>
+            <div>Integration</div>
+            <div>Features</div>
+            <div>Pricing</div>
+            <div>Industries</div>
+        </div>
+        <div class="column">
+            <h4>Other Links</h4>
+            <a href="#">Blog</a><br>
+            <a href="#">Testimonal</a><br>
+            <a href="#">Privacy Policy</a><br>
+            <a href="#">Cancellation and Refund</a><br>
+            <a href="#">Terms of Services</a><br>
+        </div>
+        <div class="column contact-info">
+            <h4>Contact-Info</h4>
+            B-4-660/DR/9,Banjara Hills,Hyderbad,<br />
+            Telegana 500034<br /><br />
+            +91-869-911-0011<br />
+            bookingmyna@gamil.com
+        </div>
+        <div class="copyright">
+            &copy;2008-2025 MakeOver Booking sercive.All Rights Reserved.
+        </div>
+    </footer>
+
+
+</body>
+
+</html>

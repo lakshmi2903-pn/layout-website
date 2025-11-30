@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Schedule Service</title>
+    <style>
+        /* Reset */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #e4d7e8;
+            color: #333;
+        }
+
+
+        header {
+            background-color: #65345a;
+            padding: 12px 24px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        header .logo {
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            font-size: 16px;
+            color: #d19b5f;
+            cursor: pointer;
+        }
+
+        header nav {
+            display: flex;
+            gap: 22px;
+            flex-grow: 1;
+        }
+
+        header nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        header .search-container {
+            background: #dcd4de;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            padding: 4px 12px;
+            max-width: 180px;
+            margin-right: 10px;
+        }
+
+        header .search-container input[type="search"] {
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 13px;
+            color: #708090;
+            width: 100%;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            background-color: white;
+            padding: 30px 40px;
+            border-radius: 8px;
+        }
+
+        /* Back link */
+        .back {
+            font-size: 14px;
+            cursor: pointer;
+            color: #000;
+            user-select: none;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        /* Header */
+        h2 {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        p.subtitle {
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* Schedule Layout */
+        .schedule-section {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        /* Date Selection */
+        .date-time-select {
+            flex: 1;
+        }
+
+        label.timezone,
+        label.datetime-label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        input[type=date] {
+            width: 220px;
+            padding: 8px 12px;
+            border: 1px solid #6d3d63;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        /* Placeholder for calendar UI */
+        .calendar {
+            margin-top: 15px;
+            background-color: #f5eaf0;
+            width: 220px;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 13px;
+            color: #6d3d63;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .calendar-header span {
+            cursor: pointer;
+            padding: 2px 8px;
+            font-weight: 600;
+            user-select: none;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+        }
+
+        .calendar-grid div {
+            padding: 5px 0;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+
+        .calendar-grid .today {
+            background-color: #6d3d63;
+            color: white;
+        }
+
+        .calendar-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 12px;
+        }
+
+        .calendar-footer span {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* Availability Times */
+        .availability {
+            flex: 1;
+        }
+
+        .availability h4 {
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .time-slots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .time-slot {
+            flex: 0 0 80px;
+            border: 1px solid #6d3d63;
+            border-radius: 4px;
+            padding: 6px;
+            text-align: center;
+            font-size: 13px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .time-slot:hover {
+            background-color: #6d3d63;
+            color: white;
+        }
+
+        /* Service Details */
+        .service-details {
+            flex: 1.2;
+            font-size: 14px;
+        }
+
+        .service-details h4 {
+            font-weight: 600;
+        }
+
+        .service-details p {
+            margin: 5px 0;
+        }
+
+        .highlight {
+            font-weight: 700;
+            margin: 10px 0;
+            color: #000;
+        }
+
+        /* Request Button */
+        .request-book {
+            margin-top: 15px;
+            background-color: #7e89ff;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 4px;
+            text-transform: capitalize;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .request-book:hover {
+            background-color: #5963db;
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: #6d3d63;
+            color: white;
+            padding: 30px 20px 15px;
+            font-size: 13px;
+        }
+
+        footer .footer-container {
+            max-width: 1000px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        footer .footer-column {
+            flex: 1;
+            min-width: 180px;
+            margin-bottom: 20px;
+        }
+
+        footer .footer-column h4 {
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        footer .footer-column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        footer .footer-column li {
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        footer .footer-column li:hover {
+            text-decoration: underline;
+        }
+
+        footer .contact-info span {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        footer .contact-info span svg {
+            margin-right: 8px;
+        }
+
+        footer .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #8d6e8e;
+            padding-top: 12px;
+        }
+
+        footer .social-icons {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        footer .social-icons svg {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            fill: white;
+        }
+
+        footer .social-icons svg:hover {
+            fill: #ddd;
+        }
+    </style>
+</head>
+
+<body>
+<header>
+        <div class="logo">
+            <img src="images/image/bueaty_lg2-removebg-preview.png" width="100">
+        </div>
+        <nav>
+            <a href="layout.html">Home</a>
+            <a href="service.html">Services</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="contactus.html">Contact</a>
+        </nav>
+        <div class="search-container">
+            <input type="search" placeholder="Search">
+            &#128269;
+        </div>
+        <div class="user-icon" title="User"></div>
+    </header>
+
+    <div class="container">
+        <div class="back">&lt; Back</div>
+        <h2>Schedule Your Service</h2>
+        <p class="subtitle">Check Out Our Availability And Book The Date And Time That Works For You</p>
+
+        <div class="schedule-section">
+            <div class="date-time-select">
+                <label class="datetime-label" for="booking-date">Select A Date And Time</label>
+                <input type="date" id="booking-date" name="booking-date" value="2025-05-12" min="2025-01-01"
+                    max="2025-12-31" />
+
+                <label class="timezone" style="margin-top: 12px;">India Standard Time (IST)</label>
+                <div class="calendar" aria-label="Calendar preview (static)">
+                    <div class="calendar-header">
+                        <span>&lt;</span>
+                        <span>Aug</span>
+                        <span>&gt;</span>
+                        <span>2025</span>
+                    </div>
+                    <div class="calendar-grid">
+                        <div style="font-weight: 700;">S</div>
+                        <div style="font-weight:700;">M</div>
+                        <div style="font-weight:700;">T</div>
+                        <div style="font-weight:700;">W</div>
+                        <div style="font-weight:700;">T</div>
+                        <div style="font-weight:700;">F</div>
+                        <div style="font-weight:700;">S</div>
+                        <div style="color:#ccc;">27</div>
+                        <div style="color:#ccc;">28</div>
+                        <div style="color:#ccc;">29</div>
+                        <div style="color:#ccc;">30</div>
+                        <div style="color:#ccc;">31</div>
+                        <div>1</div>
+                        <div>2</div>
+                        <div>3</div>
+                        <div>4</div>
+                        <div>5</div>
+                        <div>6</div>
+                        <div>7</div>
+                        <div>8</div>
+                        <div>9</div>
+                        <div>10</div>
+                        <div>11</div>
+                        <div>12</div>
+                        <div>13</div>
+                        <div>14</div>
+                        <div>15</div>
+                        <div>16</div>
+                        <div class="today" style="background-color:#6d3d63; color:white;">17</div>
+                        <div>18</div>
+                        <div>19</div>
+                        <div>20</div>
+                        <div>21</div>
+                        <div>22</div>
+                        <div>23</div>
+                        <div>24</div>
+                        <div>25</div>
+                        <div>26</div>
+                        <div>27</div>
+                        <div>28</div>
+                        <div>29</div>
+                        <div>30</div>
+                    </div>
+                    <div class="calendar-footer">
+                        <span>Clear</span><span>Cancel</span><span>OK</span>
+                    </div>
+                </div>
+            </div>
+            <div class="availability">
+                <label class="datetime-label">Availability For Monday 12 May</label>
+                <div class="time-slots">
+                    <div class="time-slot">2:30 am</div>
+                    <div class="time-slot">2:00 am</div>
+                    <div class="time-slot">3:30 am</div>
+                    <div class="time-slot">3:00 am</div>
+                    <div class="time-slot">4:30 am</div>
+                    <div class="time-slot">4:00 am</div>
+                    <div class="time-slot">5:30 am</div>
+                    <div class="time-slot">5:00 am</div>
+                    <div class="time-slot">6:30 am</div>
+                    <div class="time-slot">6:00 am</div>
+                </div>
+            </div>
+
+            <div class="service-details">
+                <label class="datetime-label">Service Details</label>
+                <p>Bridal Makeup Luxury Package <br />Rs 25000 Negotiable</p>
+                <p class="highlight">12 May 2025 At 2:30 Am</p>
+                <p>Client's Place<br />Admin<br />8 Hr</p>
+                <button class="request-book">Request To Book</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li>Home</li>
+                    <li>About</li>
+                    <li>Services</li>
+                    <li>Portfolio</li>
+                    <li>Contact</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Services</h4>
+                <ul>
+                    <li>Mission</li>
+                    <li>Integrations</li>
+                    <li>Features</li>
+                    <li>Pricing</li>
+                    <li>Industries</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Other Links</h4>
+                <ul>
+                    <li>Blog</li>
+                    <li>Testimonials</li>
+                    <li>Privacy Policy</li>
+                    <li>Cancellation and Refund</li>
+                    <li>Terms of Service</li>
+                </ul>
+            </div>
+            <div class="footer-column contact-info">
+                <h4>Contact Info</h4>
+                <span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="white" style="margin-right: 8px;">
+                        <path
+                            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z" />
+                    </svg>
+                    8-2-686/DR/9, Banjara Hills, Hyderabad, Telangana 500034
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="white" style="margin-right: 8px;">
+                        <path
+                            d="M6.62 10.79a15.563 15.563 0 006.59 6.59l2.2-2.2a1 1 0 011.1-.21c.99.39 2.06.6 3.17.6a1 1 0 011 1v3.5a1 1 0 01-1 1C10.29 20 4 13.71 4 6.5A1 1 0 015 5.5h3.5a1 1 0 011 1c0 1.11.21 2.18.6 3.17a1 1 0 01-.21 1.1l-2.27 2.02z" />
+                    </svg>
+                    +91-869-011-0011
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="white" style="margin-right: 8px;">
+                        <path
+                            d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 2v.01L12 13 4 6.01V6h16zM4 18v-8l8 6 8-6v8H4z" />
+                    </svg>
+                    bookingmyna@gmail.com
+                </span>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2008–2025 Makeover booking service. All Rights Reserved
+            <div class="social-icons" aria-label="Social media links">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M12 2.04c-5.5 0-10 4.48-10 10 0 4.42 2.87 8.15 6.85 9.49v-6.71H7.9v-2.78h1.94v-2.12c0-1.9 1.14-2.96 2.89-2.96.83 0 1.7.15 1.7.15v1.88h-1c-.98 0-1.28.61-1.28 1.23v1.82h2.17l-.35 2.78h-1.83v6.72C17.13 20.19 20 16.45 20 12.04c0-5.52-4.48-10-10-10z" />
+                </svg>
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M23 3a10.9 10.9 0 01-3.14.86A4.48 4.48 0 0022.4.36a9 9 0 01-2.84 1.1 4.48 4.48 0 00-7.68 4.09 12.72 12.72 0 01-9.22-4.67 4.48 4.48 0 001.38 6.02 4.39 4.39 0 01-2.03-.56v.06a4.48 4.48 0 003.59 4.4 4.52 4.52 0 01-2.02.08 4.5 4.5 0 004.2 3.13A9 9 0 013 16.19a12.71 12.71 0 006.88 2.02c8.26 0 12.78-6.85 12.78-12.78 0-.2 0-.42-.02-.63A9.14 9.14 0 0023 3z" />
+                </svg>
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M12 2.04c-5.5 0-10 4.48-10 10 0 4.42 2.87 8.15 6.85 9.49v-6.71H7.9v-2.78h1.94v-2.12c0-1.9 1.14-2.96 2.89-2.96.83 0 1.7.15 1.7.15v1.88h-1c-.98 0-1.28.61-1.28 1.23v1.82h2.17l-.35 2.78h-1.83v6.72C17.13 20.19 20 16.45 20 12.04c0-5.52-4.48-10-10-10z" />
+                </svg>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

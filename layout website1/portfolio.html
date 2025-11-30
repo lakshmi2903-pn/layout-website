@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Layout</title>
+    <style>
+        * {
+            align-items: center;
+            padding: 0%;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: weight;
+            font-style: normal;
+        
+        }
+
+        .img-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            align-items: center;
+            border-radius: 8px;
+            margin: 40px;
+            gap: 10px;
+        }
+
+        img {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* Footer Section */
+        footer {
+            background-color: #4e2e4d;
+            color: white;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            padding: 30px 20px 10px 20px;
+        }
+
+        footer .column {
+            min-width: 150px;
+            line-height: 1.6em;
+        }
+
+        footer .column h4 {
+            margin-top: 0;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        footer .contact-info {
+            white-space: pre-line;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        /* Copyright text */
+        .copyright {
+            text-align: center;
+            font-size: 12px;
+            margin: 10px 0 15px 0;
+            width: 100%;
+            color: #d8cfe0;
+            font-weight: 500;
+        }
+
+        header {
+            background-color: #583150;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 20px;
+            flex-wrap: nowrap;
+        }
+
+        .logo {
+            margin-left: 20px;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            margin-top: 0;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-size: 30px;
+        }
+
+        .search {
+            margin-left: 90px;
+        }
+
+        .search input[type="search"] {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 8px;
+            width: 180px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="images/image/bueaty_lg2-removebg-preview.png" width="100">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="layout.html">Home</a></li>
+                <li><a href="service.html">Service</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="aboutus.html">About us</a></li>
+                <li><a href="contactus.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="search">
+            <input type="search" placeholder="Search" />
+        </div>
+    </header>
+    <div class="img-container">
+        <div class="pf-img"><img src="images/image/bridel2.jpeg"> </div>
+        <div class="pf-img"><img src="images/image/bridel3.jpeg"></div>
+        <div class="pf-img"><img src="images/image/face1-removebg-preview.png"></div>
+        <div class="pf-img"><img src="images/image/bridel5.jpg"></div>
+        <div class="pf-img"><img src="images/image/bridel6.jpg"></div>
+        <div class="pf-img"><img src="images/image/party w2.jpg"></div>
+        <div class="pf-img"><img src="images/image/hairst2.jpg"></div>
+        <div class="pf-img"><img src="images/image/hairst.jpg"></div>
+        <div class="pf-img"><img src="images/image/hair brid.jpg"></div>
+        <div class="pf-img"><img src="images/image/party w.jpg"></div>
+        <div class="pf-img"><img src="images/image/party ma1.jpg"></div>
+        <div class="pf-img"><img src="images/image/party saree.jpg"></div>
+        <div class="pf-img"><img src="images/image/chudi.jpg"></div>
+        <div class="pf-img"><img src="images/image/chudi2.jpg"></div>
+        <div class="pf-img"><img src="images/image/bride new.jpg"></div>
+    </div>
+    <footer>
+        <div class="column">
+            <h4>Quick Links</h4>
+            <div><a href="#">Home</a></div>
+            <div><a href="#">About</a></div>
+            <div><a href="#">Service</a></div>
+            <div><a href="#">Portfolio</a></div>
+            <div><a href="#">Contact</a></div>
+        </div>
+        <div class="column">
+            <h4>Services</h4>
+            <div>Mission</div>
+            <div>Integration</div>
+            <div>Features</div>
+            <div>Pricing</div>
+            <div>Industries</div>
+        </div>
+        <div class="column">
+            <h4>Other Links</h4>
+            <a href="#">Blog</a><br>
+            <a href="#">Testimonal</a><br>
+            <a href="#">Privacy Policy</a><br>
+            <a href="#">Cancellation and Refund</a><br>
+            <a href="#">Terms of Services</a><br>
+        </div>
+        <div class="column contact-info">
+            <h4>Contact-Info</h4>
+            B-4-660/DR/9,Banjara Hills,Hyderbad,<br />
+            Telegana 500034<br /><br />
+            +91-869-911-0011<br />
+            bookingmyna@gamil.com
+        </div>
+        <div class="copyright">
+            &copy;2008-2025 MakeOver Booking sercive.All Rights Reserved.
+        </div>
+    </footer>
+</body>
+
+</html>

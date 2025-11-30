@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us Layout</title>
+    <style>
+        * {
+            align-items: center;
+        }
+
+        body {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: weight;
+            font-style: normal;
+        }
+
+        header {
+            background-color: #583150;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 20px;
+            flex-wrap: nowrap;
+        }
+
+        .logo {
+            margin-left: 20px;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            margin-top: 0;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-size: 30px;
+        }
+
+        .search {
+            margin-left: 90px;
+        }
+
+        .search input[type="search"] {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 8px;
+            width: 180px;
+            font-size: 18px;
+        }
+
+        h4 {
+            text-align: center;
+        }
+
+        /* Main content container */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 15px;
+        }
+
+
+        /* About Us Heading */
+        .about-header {
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        /* About Us content box */
+        .about-us-box {
+            border: 4px solid #b1b1b1;
+            display: flex;
+            gap: 20px;
+            padding: 15px;
+            background-color: #fff;
+        }
+
+        .about-us-text {
+            flex: 1;
+            font-size: 14px;
+        }
+
+        .about-us-text h3 {
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            font-size: 16px;
+        }
+
+        .about-us-text p,
+        .about-us-text strong {
+            margin: 8px 0;
+        }
+
+        .about-us-image {
+            width: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-us-image img {
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .advisory-section {
+            margin: 50px 0 60px 0;
+            text-align: center;
+        }
+
+        .advisory-section h3 {
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .advisory-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .advisor-photo img {
+            border: 4px solid #8787db;
+            border-radius: 50%;
+            padding: 5px;
+            overflow: hidden;
+            width: 160px;
+            height: 160px;
+            flex-shrink: 0;
+        }
+
+        .advisor-details {
+            flex: 1;
+            max-width: 500px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .advisor-name {
+            font-weight: 700;
+            color: #4343c6;
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+
+        .advisor-role {
+            margin-bottom: 15px;
+        }
+
+        .advisor-text a {
+            color: #4343c6;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+         /* Footer Section */
+        footer {
+            background-color: #4e2e4d;
+            color: white;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            padding: 30px 20px 10px 20px;
+        }
+
+        footer .column {
+            min-width: 150px;
+            line-height: 1.6em;
+        }
+
+        footer .column h4 {
+            margin-top: 0;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        footer .contact-info {
+            white-space: pre-line;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        /* Copyright text */
+        .copyright {
+            text-align: center;
+            font-size: 12px;
+            margin: 10px 0 15px 0;
+            width: 100%;
+            color: #d8cfe0;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="images/image/bueaty_lg2-removebg-preview.png" width="100">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="layout.html">Home</a></li>
+                <li><a href="service.html">Service</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="aboutus.html">About us</a></li>
+                <li><a href="contactus.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="search">
+            <input type="search" placeholder="Search" />
+        </div>
+    </header>
+    <main class="container">
+
+        <!-- About Us -->
+        <h2 class="about-header">ABOUT US</h2>
+
+        <section class="about-us-box" aria-label="About Us">
+            <div class="about-us-text">
+                <h3>Quality Professionals For All Your Makeup And Hairstyling Needs</h3>
+                <p><strong>Get Reliable And Quality Service From Certified Professionals With Satisfaction
+                        Guaranteed!</strong></p>
+                <p>At BookingMyna All Our Professionals Are Qualified, Trained And Certified. Our Professionals Are
+                    On-Boarded Only On A Thorough Evaluation And Passed By A Quality Score Given By A Senior Advisory
+                    Panel
+                    Who Happen To Be The Best In The Industry.
+                    Not Only That, We Also Have Customer Protection Included, Where Customers Enjoy A Replacement
+                    Guarantee
+                    On All Replacement Requests Raised At Least 48 Hours Before The Booked Event Day.
+                    Guaranteed Reversal Of Any Advance Payments Done By Client In An Event Of No Show From Any Booked
+                    Professional From BookingMyna.</p>
+                <p><strong>Happy Customers And Professionals Are Our Motto.</strong></p>
+            </div>
+            <div class="about-us-image">
+                <img src="images/image/makeup new.jpg" alt="Bride getting makeup done" />
+            </div>
+        </section>
+        <section class="advisory-section" aria-label="Our Advisory Partners">
+            <h3>Our Advisory Partners</h3>
+            <div class="advisory-content">
+                <div class="advisor-photo">
+                    <img src="images/image/girl for.jpg">
+                </div>
+                <div class="advisor-details">
+                    <p>All Our Professionals Have Passed A Quality Score Set By One Of The Top Rated Academies In The
+                        Country, First Foundation PRO.<br />
+                        Professionals Are Also Mentored On Quality Servicing Guidelines By <a href="#">First Foundation
+                            PRO</a>.</p>
+                    <p class="advisor-name">Sathyasree Sutari</p>
+                    <p class="advisor-role">Course Director & Celebrity Makeup Artist</p>
+                </div>
+            </div>
+        </section>
+    </main>
+       <footer>
+            <div class="column">
+                <h4>Quick Links</h4>
+                <div><a href="#">Home</a></div>
+                <div><a href="#">About</a></div>
+                <div><a href="#">Service</a></div>
+                <div><a href="#">Portfolio</a></div>
+                <div><a href="#">Contact</a></div>
+            </div>
+            <div class="column">
+                <h4>Services</h4>
+                <div>Mission</div>
+                <div>Integration</div>
+                <div>Features</div>
+                <div>Pricing</div>
+                <div>Industries</div>
+            </div>
+            <div class="column">
+                <h4>Other Links</h4>
+                <a href="#">Blog</a><br>
+                <a href="#">Testimonal</a><br>
+                <a href="#">Privacy Policy</a><br>
+                <a href="#">Cancellation and Refund</a><br>
+                <a href="#">Terms of Services</a><br>
+            </div>
+            <div class="column contact-info">
+                <h4>Contact-Info</h4>
+                B-4-660/DR/9,Banjara Hills,Hyderbad,<br />
+                Telegana 500034<br /><br />
+                +91-869-911-0011<br />
+                bookingmyna@gamil.com
+            </div>
+            <div class="copyright">
+                &copy;2008-2025 MakeOver Booking sercive.All Rights Reserved.
+            </div>
+        </footer>
+</body>
+
+</html>

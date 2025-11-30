@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Schedule Your Service</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #e0d7e8;
+        }
+
+        header {
+            background-color: #65345a;
+            padding: 12px 24px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        header .logo {
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            font-size: 16px;
+            color: #d19b5f;
+            cursor: pointer;
+        }
+
+        header nav {
+            display: flex;
+            gap: 22px;
+            flex-grow: 1;
+        }
+
+        header nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        header .search-container {
+            background: #dcd4de;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            padding: 4px 12px;
+            max-width: 180px;
+            margin-right: 10px;
+        }
+
+        header .search-container input[type="search"] {
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 13px;
+            color: #708090;
+            width: 100%;
+        }
+
+
+
+        /* Main Content */
+        main {
+            max-width: 900px;
+            margin: 24px auto;
+            background-color: #e6d9e9;
+            padding: 16px 24px;
+        }
+
+        main h2 {
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+
+        /* Main content area */
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px 40px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 0;
+            height: 500px;
+        }
+
+        .back-link {
+            font-size: 14px;
+            cursor: pointer;
+            color: #000;
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .back-link svg {
+            width: 14px;
+            height: 14px;
+            margin-right: 6px;
+            fill: black;
+        }
+
+        h2 {
+            margin-top: 0;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        p.description {
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .schedule-section {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .section-block {
+            flex: 1;
+            padding: 8px 15px;
+        }
+
+        .section-title {
+            font-weight: 600;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+            margin-bottom: 8px;
+        }
+
+        .availability-text,
+        .service-detail-text {
+            font-size: 13px;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .schedule-center {
+            border-left: 1px solid #ccc;
+            border-right: 1px solid #ccc;
+            text-align: center;
+        }
+
+        button {
+            background-color: #8b9cff;
+            border: none;
+            border-radius: 4px;
+            padding: 7px 15px;
+            color: white;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        /* Footer styles */
+        .footer {
+            background-color: #6c416f;
+            color: white;
+            padding: 30px 40px;
+            font-size: 13px;
+            margin-top: 40px;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .footer-section {
+            min-width: 140px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section h4 {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 6px;
+        }
+
+        .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-contact p {
+            margin: 6px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-contact p svg {
+            margin-right: 8px;
+            fill: white;
+            width: 14px;
+            height: 14px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            padding-top: 15px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .footer-social {
+            margin-top: 8px;
+        }
+
+        a {
+            text-decoration: none;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="images/image/bueaty_lg2-removebg-preview.png" width="100">
+        </div>
+        <nav>
+            <a href="layout.html">Home</a>
+            <a href="service.html">Services</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="contactus.html">Contact</a>
+        </nav>
+        <div class="search-container">
+            <input type="search" placeholder="Search">
+            &#128269;
+        </div>
+        <div class="user-icon" title="User"></div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="back-link">
+            <svg viewBox="0 0 24 24">
+                <path d="M15 18l-6-6 6-6" stroke="black" stroke-width="2" fill="none" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+            Back
+        </div>
+        <h2>Schedule Your Service</h2>
+        <p class="description">Check Out Our Availability And Book The Date And Time That Works For You</p>
+
+        <div class="schedule-section">
+            <div class="section-block">
+                <div class="section-title">Select A Date And Time</div>
+            </div>
+            <div class="section-block schedule-center">
+                <div class="section-title">India Standard Time (IST)</div>
+                <div class="availability-text">Availability For Sunday 11 May<br />No Availability</div>
+                <button><a href="chknxt.html">Check Next Availability</a></button>
+            </div>
+            <div class="section-block">
+                <div class="section-title">Service Details</div>
+                <div class="service-detail-text">Bridal Makeup Luxury Package<br />Rs 25000 Negotiable</div>
+                <button>Request To Book</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Portfolio</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li>Mission</li>
+                    <li>Integrations</li>
+                    <li>Features</li>
+                    <li>Pricing</li>
+                    <li>Industries</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Other Links</h4>
+                <ul>
+                    <li>Blog</li>
+                    <li>Testimonials</li>
+                    <li>Privacy Policy</li>
+                    <li>Cancellation and Refund</li>
+                    <li>Terms of Service</li>
+                </ul>
+            </div>
+            <div class="footer-section footer-contact">
+                <h4>Contact Info</h4>
+                <p>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 10l9-9 9 9v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-6h-2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"
+                            fill="none" stroke="white" stroke-width="2" />
+                    </svg>
+                    8-2-686/DR/9, Banjara Hills, Hyderabad,<br />Telangana 500034
+                </p>
+                <p> <svg viewBox="0 0 24 24">
+                        <path
+                            d="M22 16.92v3a2 2 0 0 1-2.18 2c-3.16-.49-5.41-3.81-8.12-7.5-2.34-3.16-2.46-4.75-1.51-5.7a1 1 0 0 1 1.11-.21c.38.15 1.25.52 2.42 1.32a1 1 0 0 1 .45 1.11c-.2.56-.02.93.13 1.12a4 4 0 0 0 1.51 1.51c.2.15.56.33 1.12.13a1 1 0 0 1 1.11.45c.8 1.17 1.17 2.04 1.32 2.42a1 1 0 0 1-.21 1.11c-.95.95-2.54.83-5.7-1.52-3.69-2.7-7-4.95-7.5-8.12a2 2 0 0 1 2-2h3"
+                            fill="none" stroke="white" stroke-width="2" />
+                    </svg>
+                    +91-869-011-0011
+                </p>
+                <p>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 4h16v16H4z" fill="none" stroke="white" stroke-width="2" />
+                    </svg>
+                    bookingmyna@gmail.com
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2008–2025 Makeover booking service. All Rights Reserved</span>
+            <div class="social-icons">
+                <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram"
+                        width="18" /></a>
+                <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter"
+                        width="18" /></a>
+                <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="Mail"
+                        width="18" /></a>
+                <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"
+                        width="18" /></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

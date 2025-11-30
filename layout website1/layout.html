@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>layout website</title>
+    <link rel="stylesheet" href="layout.css">
+    <style>
+        /* Main Hero Section */
+        .hero {
+            display: flex;
+            background: #ef69b6;
+            padding: 30px;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .hero-text {
+            flex: 1 1 320px;
+            color: white;
+        }
+
+        .hero-text h2 {
+            font-weight: 700;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .hero-text p {
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 15px;
+            opacity: 0.85;
+        }
+
+        .btn-pink {
+            background-color: #7b2f65;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-pink:hover {
+            background-color: #9e4f85;
+        }
+
+        .hero-img {
+            flex: 1 1 250px;
+            max-width: 300px;
+            border-radius: 0 100px 100px 0;
+            overflow: hidden;
+        }
+
+        .hero-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Why Choose Us section */
+        .why-choose {
+            background: #ef69b6;
+            margin: 25px 20px;
+            border-radius: 8px;
+            display: flex;
+            gap: 20px;
+            padding: 20px 20px 20px 20px;
+            flex-wrap: wrap;
+            color: black;
+        }
+
+        .why-left img {
+            width: 400px;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .why-right {
+            flex: 1 1 300px;
+            padding-top: 8px;
+        }
+
+        .why-right h3 {
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .why-right ul {
+            list-style-type: disc;
+            margin-left: 18px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .why-right ul li {
+            margin-bottom: 8px;
+        }
+
+        /* Packages Section */
+        .packages-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 25px 20px;
+            flex-wrap: wrap;
+        }
+
+        .package-left {
+            flex: 1 1 300px;
+            position: relative;
+        }
+
+        .package-left img {
+            width: 160px;
+            height: auto;
+            object-fit: contain;
+        }
+
+     .package-wrapper  .package-right {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 4px #999;
+            padding: 6px 16px;
+            max-width: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="images/image/bueaty_lg2-removebg-preview.png" width="100">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="layout.html">Home</a></li>
+                <li><a href="service.html">Service</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="aboutus.html">About us</a></li>
+                <li><a href="contactus.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="search">
+            <input type="search" placeholder="Search">
+             &#128269;
+        </div>
+        <div class="user-icon" title="User"></div>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="hero-text">
+            <h2>Quality Bridal Makeup & Hair Styling Services</h2>
+            <p>Certified Professionals To Cater Your Bridal Makeup & Hairstyling Needs</p>
+            <button class="btn-pink"><a href="button.html">Request Quote</a></button>
+        </div>
+        <div class="hero-img">
+            <img src="images/image/face2-removebg-preview.png">
+        </div>
+    </section>
+    <section class="services">
+        <div class="service-box">
+            <div class="line"></div>
+            <b>BRIDAL MAKEUP</b>
+            <button class="button"><a href="button.html">BOOK NOW</a></button>
+        </div>
+
+        <div class="bridal">
+            <img src="images/image/bridel2.jpeg">
+        </div>
+        <div class="service-box">
+            <div class="line"></div>
+            <b>PARTY MAKEUP</b>
+            <button class="button"><a href="button.html">BOOK NOW</a></button>
+        </div>
+        <div class="bridal">
+            <img src="images/image/party w2.jpg">
+        </div>
+
+        <div class="service-box">
+            <div class="line"></div>
+            <b>HAIR STYLING</b>
+            <button class="button"><a href="button.html">BOOK NOW</a></button>
+        </div>
+        <div class="bridal">
+            <img src="images/image/saree drap.jpg " width="100">
+        </div>
+        <div class="service-box">
+            <div class="line"></div>
+            <b>SAREE DRAPING</b>
+            <button class="button"><a href="button.html">BOOK NOW</a></button>
+        </div>
+    </section>
+    <section class="why-choose">
+        <div class="why-left">
+            <img src="images/image/makeover-removebg-preview.png" alt="Makeup Woman" />
+        </div>
+        <div class="why-right">
+            <h3>Why Choose Us ?</h3>
+            <ul>
+                <li>Industry Standard Quality Products</li>
+                <li>Bridal Makeup And Hairstyling Services Provided By Friendly Certified Professionals With Advanced
+                    Techniques</li>
+                <li>Certified Bridal Makeup And Hairstyling Professionals At Affordable Budgets</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="packages-container">
+        <div class="package-left">
+            <div class="brush">
+                <img src="images/image/bueaty_pr-removebg-preview.png" alt="Makeup brush" />
+            </div>
+            <section class="packages-wrapper">
+                <div class="package">
+                    <h3>Bridal Makeup Luxury Package</h3>
+                    <p>Indulge In Bridal Elegance: Experience Our Luxury Makeup Package!</p>
+                    <hr />
+                    <div class="duration">8 Hr</div>
+                    <div class="price">₹20000 Negotiable</div>
+                    <button class="button"><a href="button.html">Request To Book</a></button>
+                </div>
+                <div class="package">
+                    <h3>Bridal Makeup Premium Package</h3>
+                    <p>Indulge In Bridal Elegance: Experience Our Luxury Makeup Package!</p>
+                    <hr />
+                    <div class="duration">6 Hr</div>
+                    <div class="price">₹20000 Negotiable</div>
+                    <button class="button"><a href="button.html">Request To Book</a></button>
+                </div>
+            </section>
+            <div class="lipstick">
+                <img src="images/image/bueaty_pr2-removebg-preview.png" alt="Lip gloss" />
+            </div>
+        </div>
+    </section>
+    <section class="ratings-reviews">
+        <div class="rating-box">
+            <div class="rating-score">4.7</div>
+            <div class="stars">&#9733&#9733&#9733&#9733&#9733</div>
+            <div class="rating-text">Google Overall rating-box</div>
+            <div>Booking Myna</div>
+        </div>
+        <div class="review-box">
+            <div class="review-author">Manoj Ponda</div>
+            <div class="stars" style="font-size: 16px;">&#9733&#9733&#9733&#9733&#9733</div>
+            <div class="review-content">Very Quick Response With Good Artist</div>
+        </div>
+        <div class="review-box">
+            <div class="review-author">Shanvi Sharav</div>
+            <div class="stars" style="font-size: 16px;">&#9733&#9733&#9733&#9733&#9733</div>
+            <div class="review-content">Very Quick Response With Good Artist</div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="column">
+            <h4>Quick Links</h4>
+            <div><a href="#">Home</a></div>
+            <div><a href="#">About</a></div>
+            <div><a href="#">Service</a></div>
+            <div><a href="#">Portfolio</a></div>
+            <div><a href="#">Contact</a></div>
+        </div>
+        <div class="column">
+            <h4>Services</h4>
+            <div>Mission</div>
+            <div>Integration</div>
+            <div>Features</div>
+            <div>Pricing</div>
+            <div>Industries</div>
+        </div>
+        <div class="column">
+            <h4>Other Links</h4>
+            <a href="#">Blog</a><br>
+            <a href="#">Testimonal</a><br>
+            <a href="#">Privacy Policy</a><br>
+            <a href="#">Cancellation and Refund</a><br>
+            <a href="#">Terms of Services</a><br>
+        </div>
+        <div class="column contact-info">
+            <h4>Contact-Info</h4>
+            B-4-660/DR/9,Banjara Hills,Hyderbad,<br />
+            Telegana 500034<br /><br />
+            +91-869-911-0011<br />
+            bookingmyna@gamil.com
+        </div>
+        <div class="copyright">
+            &copy;2008-2025 MakeOver Booking sercive.All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+
+</html>
